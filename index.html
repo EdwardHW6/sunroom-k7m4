@@ -1,0 +1,247 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f9f8f4"><title>夕照入室 · 3D 漫游</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f9f8f4;color:#233c35;font:14px/1.55 "Microsoft YaHei",system-ui,sans-serif;--green:#214f41;--line:#deded3;--muted:#71766b}button{cursor:pointer;color:inherit;border:0;font:inherit;background:none;border-radius:8px;transition:background .18s}button:hover{background:#e8ebe3}button[aria-pressed=true]{color:white;background:var(--green)}button:focus-visible{outline:3px solid #b89865}h1,h2,p{margin:0}body{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:0 26px;position:relative;gap:12px}#brand{display:flex;gap:13px;align-items:center}#brand svg{width:40px}h1{font:600 21px/1.2 'STSong','SimSun',serif;letter-spacing:3px}small,.eng{display:block;font:600 10px/1.6 Arial;letter-spacing:1.7px;color:#8b7656}#brand small{margin-top:4px}#modes{display:flex;gap:4px;padding:4px;background:#edece5;border-radius:12px;position:absolute;left:50%;transform:translateX(-50%)}#modes button{padding:8px 22px;white-space:nowrap}#help{display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line);font-size:13px}main{display:flex;min-height:0;flex:1}#stage{position:relative;flex:1;overflow:hidden;min-width:0;background:radial-gradient(ellipse at 52% 41%,#faf9f4,#e7e4da);isolation:isolate}#gl{display:block;width:100%;height:100%;touch-action:none;cursor:grab}#gl:active{cursor:grabbing}#stage.eye{background:linear-gradient(#c4dbe4,#f9f2df 60%,#b2bfae)}#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}#labels button{position:absolute;transform:translate(-50%,-50%);color:#273f37;padding:4px 11px;background:#fffef8f0;border:1px solid #91857338;border-radius:20px;box-shadow:0 2px 6px #2e1e1019;font-size:12px;white-space:nowrap;pointer-events:auto}#labels button:hover,#labels button[aria-pressed=true]{color:white;background:var(--green)}
+aside{width:316px;padding:24px;display:flex;flex-direction:column;gap:20px;overflow:auto;border-left:1px solid var(--line)}.row{display:flex;align-items:center;justify-content:space-between}h2{font-size:17px;font-weight:600;letter-spacing:1px}#roomList{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:14px}#roomList button{border:1px solid var(--line);padding:9px 0;font-size:13px;white-space:nowrap}#roomList button[aria-pressed=true]{border-color:var(--green)}#info{padding:18px 0 0;border-top:1px solid var(--line)}#info h2{font-size:21px}#sub{font-size:12px;color:var(--muted)}#desc{margin-top:9px;line-height:1.85;font-size:13px;color:#535b53}#photo{position:relative;overflow:hidden;padding:0;width:100%;height:clamp(140px,25vh,310px);display:block;background:#dadacf;border-radius:12px}#photo img{width:100%;height:100%;object-fit:cover;transition:transform .4s}#photo:hover img{transform:scale(1.045)}#photo span{position:absolute;bottom:0;left:0;right:0;padding:30px 14px 12px;font-size:12px;background:linear-gradient(transparent,#000a);color:white}#note{margin-top:auto;font-size:12px;line-height:1.8;color:#73776e;padding-top:14px;border-top:1px solid var(--line)}
+.float{background:#fffef9f2;border:1px solid #c5bca960;box-shadow:0 4px 16px #4936190c;backdrop-filter:blur(8px);border-radius:12px;position:absolute}#layers{left:20px;bottom:20px;display:flex;padding:4px;gap:2px}#layers button{font-size:13px;padding:9px 12px}#layers button[aria-pressed=true]{background:#e3ece4;color:var(--green)}#layers button:before{content:'';display:inline-block;width:8px;height:8px;border:1px solid #a29c90;border-radius:50%;margin-right:6px}#layers button[aria-pressed=true]:before{background:var(--green);border-color:var(--green)}
+#zoom{right:20px;bottom:20px;display:flex;flex-direction:column;padding:4px}#zoom button{width:38px;height:38px;font:22px Arial}#zoom #reset{font:12px Microsoft YaHei;padding:0;white-space:nowrap}#badge{position:absolute;left:24px;top:20px;pointer-events:none}#badge b{font-weight:500;display:block;font-size:16px}#hint{font-size:12px;color:#6a7067;margin-top:3px}#compass{position:absolute;right:22px;top:22px;text-align:center;width:44px;height:60px;font:600 12px Arial;pointer-events:none}#compass svg{display:block;margin:4px auto}#walk{display:grid;grid-template-columns:repeat(3,40px);padding:4px;left:50%;bottom:20px;transform:translateX(-50%);touch-action:none;user-select:none}#walk button{height:38px;font-size:20px}#walk button:first-child{grid-column:2/4;width:40px}#walk button:active{background:#254f41;color:white}.eye #badge{padding:8px 12px;border-radius:10px;background:#fffef6df}#mobilePic{display:none}dialog{color:#243931;border:0;border-radius:18px;background:#faf9f4;width:min(660px,92vw);padding:24px;max-height:92dvh}dialog::backdrop{background:#0c1715ac}dialog img{display:block;max-width:100%;max-height:73dvh;margin:12px auto 0;object-fit:contain}dialog p{margin-top:10px;line-height:1.8}#close{font-size:24px;width:36px}#modal.pic{width:fit-content;max-width:95vw}#fallback{position:absolute;inset:0;overflow:auto;background:#faf9f4;padding:20px}#fallback img{width:100%;max-height:90%;object-fit:contain}[hidden]{display:none!important}
+@media(max-width:1050px){aside{width:254px;padding:16px;gap:14px}#modes button{padding:8px 13px}#layers button{padding:9px 7px}#labels button{font-size:11px;padding:3px 6px}}
+@media(max-width:820px),(max-height:540px){header{height:56px;padding:0 12px}h1{font-size:17px;letter-spacing:1px}#brand svg,#brand small{display:none}#brand h1:after{content:"";font:13px Arial}#help{padding:6px;font-size:12px}#modes{position:static;transform:none;gap:0}#modes button{padding:6px 9px;font-size:12px}main{flex-direction:column}aside{flex:none;width:100%;padding:10px;border-top:1px solid var(--line);border-left:0}#roomList{display:flex;overflow:auto;margin:0;scrollbar-width:none}#roomList button{padding:9px 16px}#navTitle,#info,#note,#photoBox{display:none}#badge{left:12px;top:10px}#badge b{font-size:14px}#hint{font-size:11px}#compass{right:8px;top:10px;scale:.8}#layers{left:8px;bottom:9px}#layers button{font-size:11px;padding:7px 6px}#layers button:before{width:5px;height:5px;margin-right:3px}#zoom{right:8px;bottom:9px}#zoom button{width:31px;height:31px}#mobilePic{display:block;left:10px;top:65px;padding:6px 10px;font-size:12px}#walk{bottom:8px}#labels button{font-size:10px;padding:2px 5px}}
+@media(max-width:420px){#brand h1:after{display:none}#modes button{padding:6px 7px}#help{border:none;padding:0}header{gap:4px}}
+#seat{top:93px;left:24px;padding:9px 14px;background:var(--green);color:white;font-size:13px}#seat:hover{background:#366b58}@media(max-width:820px),(max-height:540px){#seat{left:114px;top:65px;padding:6px 10px;font-size:12px}}
+#office{top:93px;left:24px;padding:4px;display:flex;gap:4px}#office button{padding:7px 12px;font-size:12px}@media(max-width:820px),(max-height:540px){#office{left:110px;top:65px;padding:3px}#office button{padding:3px 8px}}#look,#laundry{top:92px;left:24px;padding:4px}#look button,#laundry{font-size:13px;padding:7px 12px}#laundry{background:#224e40;color:#fff}#look{display:flex;gap:2px}
+#roomList button:last-child{grid-column:span 3}#roomList button:last-child:after{content:"  ·  上烘下洗";font-size:11px;opacity:.76}
+@media(max-width:820px),(max-height:540px){#look,#laundry{left:110px;top:66px}#look button,#laundry{font-size:12px;padding:4px 9px}#roomList button:last-child:after{content:""}}
+#photoLabel{font-style:normal}#shots,#lightbar{display:flex;align-items:center;gap:2px;padding:4px;white-space:nowrap}#shots{top:92px;left:24px}#lightbar{right:78px;bottom:20px}#shots button,#lightbar button{padding:8px 12px;font-size:13px}#lightbar #compareSun{color:#915122;background:#f6ead4}#lightbar #compareSun:hover{background:#f3d49d}#lightbar #golden[aria-pressed=true],#lightbar #later[aria-pressed=true]{background:#955728;color:white}.eye #lightbar{bottom:auto;top:22px;right:84px}#look button{padding:7px 9px}#hint{font-variant-numeric:tabular-nums}.eye #badge{background:rgba(255,253,246,.93)}#stage.eye #compass{color:#fff;text-shadow:0 1px 5px #28231a}
+@media(max-width:1100px){#lightbar{bottom:78px}#lightbar button{font-size:12px;padding:7px 9px}.eye #lightbar{top:auto;bottom:23px;right:74px}.eye #walk{bottom:85px}}
+@media(max-width:820px),(max-height:540px){#lightbar,.eye #lightbar{bottom:67px;right:auto;left:8px;top:auto}#shots{top:66px;left:111px}#shots button,#look button{font-size:11px;padding:5px 7px}.eye #lightbar{bottom:8px;left:8px}.eye #walk{bottom:53px;left:auto;right:8px;transform:none}.eye #zoom{right:8px;bottom:7px}.eye #layers{bottom:59px}.eye #badge{top:7px}#hint{font-size:10px}#lightbar button{font-size:11px;padding:7px 8px}#lightbar{gap:0}#compass{right:6px}}
+@media(max-width:370px){#look button,#shots button{padding:5px 4px}#look,#shots{left:105px}}
+button{transition:none}#look button[aria-pressed=true],#shots button[aria-pressed=true]{background:#254e41;color:white}#soloBar{padding:5px;left:50%;transform:translateX(-50%);top:17px;display:flex;align-items:center;white-space:nowrap;gap:4px}
+#soloNote{left:50%;transform:translateX(-50%);bottom:24px;width:max-content;max-width:95%;font-size:13px;padding:8px 15px;text-align:center;color:#254e41}
+#cabChoice,#desks{border:1px solid #c0cec2;border-radius:8px;background:#f9faf7;color:#214f41;font:inherit;font-size:13px;padding:7px;cursor:pointer;max-width:100%}
+#desks{font-size:12px;max-width:145px}#toRoom{font-size:13px}#toRoom:disabled{color:#946135;cursor:default}
+.solo :is(#badge,#walk,#look,#laundry,#shots,#seat,#compass,#lightbar,#furn,#office,#photoBox){display:none!important}
+#deskTip{top:145px;left:24px;padding:6px 10px;font-size:12px}
+#note a,#about a{color:var(--green)}
+#note a{display:inline-block;font-weight:bold;text-decoration:none;margin-top:7px}
+#office{white-space:nowrap}
+#soloView{font-size:12px}
+#layers #inner{color:#fff;background:#214f41}
+#layers #inner[aria-pressed=true]{background:#8a5a2b;color:#fff}
+#layers #inner:before,#layers #soloView:before{display:none}
+#stage.solo #layers{bottom:20px}
+@media(max-width:1250px) and (min-width:821px) and (min-height:541px){#lightbar{bottom:80px}#stage.eye #lightbar{bottom:22px;top:auto;right:79px}#stage.eye #walk{bottom:84px}}
+@media(max-width:820px),(max-height:540px){
+ #modes button{padding:6px 7px;font-size:12px}#modes button:last-child{color:#9c6c2e}#modes button:last-child[aria-pressed=true]{color:white}
+ #office{left:98px;top:65px;padding:3px;gap:1px}#office button{padding:6px 7px;font-size:11px}#desks{max-width:111px;padding:4px 1px;font-size:11px}
+ #deskTip{top:108px;left:10px;font-size:11px}
+ #stage.solo #layers{bottom:8px}#soloNote{bottom:65px;font-size:12px;max-width:96%;padding:6px 8px}#soloBar{top:10px;max-width:98%}#cabChoice{max-width:65vw}
+ #stage.eye #layers{bottom:58px}#stage.eye #walk{grid-template-columns:repeat(3,33px)}#walk button{height:32px}
+ #stage.eye #lightbar{bottom:9px}#stage.eye #lightbar button{padding:7px 6px}#stage:not(.eye) #layers button{padding:7px 5px}
+ #look{left:7px;top:105px;max-width:97%;overflow-x:auto;scrollbar-width:thin}
+ #shots{max-width:calc(100% - 107px);overflow-x:auto;left:99px}#stage.eye #badge{max-width:calc(100% - 55px)}
+}
+@media(max-width:475px){header{padding:0 7px;gap:3px}#brand h1{font-size:15px}#brand h1:after{display:none}#help{font-size:11px;padding:2px;border:0}#modes button{padding:6px 4px;font-size:11px}}
+@media(max-width:365px){#brand{display:none}#stage.eye #layers button{padding:6px 4px}#office{left:88px}#office button{padding:5px 4px}#desks{max-width:93px}}
+
+#tools{display:flex;gap:8px;align-items:center}
+#lampChoice{font:inherit;color:#765430;background:#f9f5eb;border:1px solid #e2d5bf;border-radius:8px;padding:8px 7px;cursor:pointer;max-width:98px;font-size:13px}
+#lampChoice.chosen{background:#855d32;color:#fff}
+#lampChoice option{background:white;color:#2c403b}
+@media(max-width:1000px){#brand small{display:none}#modes button{padding:8px 9px}#tools{gap:4px}#lampChoice{font-size:12px;width:79px;padding:5px 3px}}
+@media(max-width:610px){#brand{display:none}#tools{gap:3px}#help{font-size:11px}#lampChoice{font-size:11px;width:70px;padding:5px 2px}}
+@media(max-width:475px){#modes button{padding:6px 5px}}
+@media(max-width:357px){#modes button{padding:6px 3px}#lampChoice{width:61px}#help{font-size:0}#help:before{content:'说明';font-size:11px}}
+@media(min-width:821px) and (max-width:1070px) and (min-height:541px){#stage.eye #walk{left:46%}#layers button{padding:8px 6px}#stage:not(.solo):not(.eye) #lightbar{bottom:79px}}
+@media(max-width:820px),(max-height:540px){#stage.solo #soloNote{bottom:67px;max-width:calc(100% - 99px)}#stage.eye #walk{right:7px}#stage.eye #layers button{padding:7px 6px}#stage.eye #lightbar{max-width:calc(100% - 63px);overflow:auto}}
+
+
+#tools select{width:90px}#tools select.chosen{width:142px;max-width:148px}
+#book{width:98vw;max-width:98vw;height:96dvh;max-height:96dvh;border:0;padding:0;margin:auto;border-radius:14px;background:#faf9f6;color:#23483d}
+#book[open]{display:flex;flex-direction:column}
+#book .top{display:flex;align-items:center;justify-content:space-between;padding:6px 14px;gap:12px;font-size:13px}
+#bookPage{width:100%;flex:1;min-height:0;border:none}
+#closeBook{padding:5px 12px;background:#e3eee7;white-space:nowrap}
+#cadChoice{background:#e3eee7;color:#215444;font-size:13px}
+.showBook{padding:0;color:#285f4c;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#stage.solo #layers{display:flex}
+@media(min-width:821px) and (max-width:1120px){#tools select.chosen{width:100px}}
+@media(max-width:820px),(max-height:540px){#soloBar{padding:4px;gap:2px}#soloBar button{padding:6px 8px;font-size:12px}#cabChoice{max-width:53vw;font-size:12px;padding:6px}#tools select.chosen,#tools select{width:75px}#book{height:100dvh;max-height:100dvh;width:100vw;max-width:100vw;border-radius:0}#book .top{font-size:11px;padding:5px 9px}}
+@media(max-width:475px){#tools select.chosen,#tools select{width:71px}}
+@media(max-width:360px){#tools select.chosen,#tools select{width:63px}#soloBar button{padding:5px 4px;font-size:11px}}
+@media(min-width:821px) and (max-height:874px) {aside{gap:13px;padding:17px}#photo{height:clamp(115px,22vh,205px)}#roomList{margin-top:9px;gap:5px}#roomList button{padding:7px}#desc{line-height:1.7}#note{padding-top:10px}}
+@media(min-width:821px) and (max-height:725px) and (min-height:541px){#photo{height:128px}#note{line-height:1.58}aside{gap:9px;padding:12px 14px}#roomList button{padding:5px}}
+
+
+@media(max-width:1120px){
+ #lightMenu{position:relative}
+ #lightMenu:after{content:'看灯具 ▾';display:grid;place-items:center;position:absolute;inset:1px;pointer-events:none;color:#865e30;font-size:12px;background:#faf4e9;border-radius:7px}
+ #lightMenu:has(.chosen):after{background:#855d32;color:white}
+ #lampChoice{appearance:none}
+}
+@media(max-width:475px){#lightMenu:after{font-size:11px}}
+
+
+@media(min-width:821px) and (max-width:999px) and (min-height:541px){#soloNote{bottom:77px;max-width:calc(100% - 160px);font-size:12px;line-height:1.35}}
+@media(max-width:365px){#mobilePic{left:6px;padding:6px 5px;font-size:11px}#office{left:85px}}
+@media(max-height:540px) and (min-width:580px){
+ #stage #look{left:105px;top:65px;max-width:calc(100% - 130px);white-space:nowrap}
+ #stage:not(.eye) #lightbar{bottom:8px;left:auto;right:65px}
+ #stage #badge{top:7px}#stage.solo #soloNote{bottom:8px;max-width:calc(100% - 300px);font-size:11px}
+ #stage.solo #soloBar{top:2px;padding:3px}#stage.solo #soloBar button,#stage.solo #cabChoice{padding:4px;font-size:11px}
+}
+
+
+</style><style>
+.showRenders{padding:0;color:#815832;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#note .showRenders,#about .showRenders{margin-left:14px}
+#about .showRenders,#about .showBook{min-height:36px}
+#renderMobile{display:none}
+@media(max-width:820px),(max-height:540px){
+ aside>section:first-child{display:flex;gap:8px;min-width:0}
+ #roomList{min-width:0;flex:1}
+ #renderMobile{display:block;flex:none;font-size:12px;min-width:68px;padding:0 8px;background:#f6ecdb;color:#754c27;border:1px solid #dfc9aa;text-decoration:none}
+}
+#renderGallery{
+ --frame: min(1280px,94vw,calc((100vh - 148px)*1.5));
+ --frame: min(1280px,94vw,calc((100dvh - 148px)*1.5));
+ width:var(--frame);max-width:100vw;max-height:98vh;max-height:98dvh;
+ border:0;margin:auto;padding:0;overflow:auto;border-radius:16px;
+ color:#203e34;background:#fcfaf4;box-shadow:0 16px 70px #111b1866;
+}
+#renderGallery::backdrop{background:#091611c4;backdrop-filter:blur(5px)}
+#renderGallery .rg-head,#renderGallery .rg-foot{display:flex;align-items:center;padding:10px 16px;gap:12px}
+#renderGallery .rg-head{justify-content:space-between}
+#renderGallery h2{font-size:15px;letter-spacing:.3px;line-height:1.5}
+#renderGallery small{color:#927650;letter-spacing:1.9px;font-size:10px;line-height:1.6}
+#renderView{margin-left:auto;border-radius:8px;background:#f6f5ee;color:#214437;font:inherit;font-size:14px;border:1px solid #d4d8cb;height:37px;padding:0 9px;cursor:pointer}
+#renderGallery button{width:38px;height:38px;display:grid;place-items:center;flex:none;padding:0;border:1px solid #d5dbce;border-radius:50%;background:#fffef9}
+#renderGallery button:hover{background:#eaf0e8;border-color:#aeb9aa}
+#renderGallery button:focus-visible,#renderView:focus-visible{outline:2px solid #926432;outline-offset:1px}
+#renderGallery svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#renderGallery #renderClose{background:none;border-color:transparent}
+#renderGallery #renderClose:hover{background:#eaece5}
+#renderFrame{position:relative;overflow:hidden;margin:0;width:100%;aspect-ratio:3/2;background:#19231f;touch-action:pan-y pinch-zoom;cursor:zoom-in;overscroll-behavior:contain}
+#renderFrame img{display:block;margin:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;user-select:none;-webkit-user-drag:none}
+#renderFrame.zoomed{overflow:auto;touch-action:pan-x pan-y pinch-zoom;cursor:zoom-out}
+#renderFrame.zoomed img{width:200%;height:200%}
+#renderGallery .rg-foot{font-size:12px;color:#58665d;padding-top:9px;padding-bottom:9px}
+#renderGallery .rg-info{flex:1;line-height:1.6}
+#renderGallery .rg-info span{display:inline-block}
+#renderGallery .rg-pager{display:flex;align-items:center;gap:9px;color:#21483a}
+#renderCount{display:inline-block;min-width:50px;font:500 13px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums;text-align:center}
+@media(max-width:570px){
+ #renderGallery{width:96vw;border-radius:12px}
+ #renderGallery .rg-head,#renderGallery .rg-foot{gap:5px;padding:9px 10px}
+ #renderGallery h2{font-size:13px;letter-spacing:0}
+ #renderGallery small{font-size:9px;letter-spacing:1px}
+ #renderGallery .rg-pager{gap:5px}
+ #renderView{font-size:12px;padding:0 4px;max-width:40vw}
+ #renderGallery .rg-info{font-size:11px}
+ #renderGallery .rg-info span{display:block}
+ #renderGallery button{width:36px;height:36px}
+}
+@media(max-height:495px) and (orientation:landscape){
+ #renderGallery{width:min(96vw,max(324px,calc((100dvh - 100px)*1.5)));border-radius:10px}
+ #renderGallery .rg-head,#renderGallery .rg-foot{padding:4px 10px;gap:6px}
+ #renderGallery .rg-info{font-size:11px;line-height:1.35}
+ #renderGallery button,#renderView{height:32px;font-size:12px}
+ #renderGallery button{width:32px}
+ #renderGallery small{display:none}
+ #renderGallery h2{font-size:13px}
+}
+
+#boot{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:#f8f5ef;color:#214f41;padding:16px}
+#boot section{width:min(88vw,52vh,456px)}
+#boot img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;border-radius:16px;margin:0 auto 19px;background:#e6dbcc}
+#boot .row{font-size:13px;color:#665949}#boot b{font-size:21px;letter-spacing:2px;color:#214f41}
+#boot progress{width:100%;height:4px;display:block;accent-color:#285f4d;margin:12px 0 0}
+#boot p{font-size:13px;color:#716a60;margin-top:10px}#boot a,#boot button{color:#214f41;font-weight:600;padding:8px 16px 8px 0}
+#photo.showRenders{text-decoration:none;margin:0;color:inherit}
+#note .showRenders,#about .showRenders{margin-left:0}
+#stage:not(.solo) #mobilePic:not([hidden]){display:block;left:24px;top:94px;white-space:nowrap;background:#214f41;color:#fff;padding:8px 12px}
+@media(max-width:820px),(max-height:540px){#stage:not(.solo) #mobilePic:not([hidden]){top:68px;left:10px;padding:7px 10px;font-size:12px}#stage #shots,#stage #look,#stage #office,#stage #seat{left:10px;max-width:calc(100% - 26px)}#stage #look{overflow-x:auto}#stage #seat{top:66px}}
+@media(max-width:410px){#brand h1{font-size:13px;letter-spacing:0}#stage #lightbar button{font-size:11px}}
+@media(max-height:440px){#boot img{display:none}#boot section{width:min(90vw,440px)}}
+</style><style>
+ #motionNote{position:absolute;pointer-events:none;left:50%;transform:translateX(-50%);bottom:145px;color:#fff;background:#24483ffc;font-size:13px;line-height:1.6;max-width:90%;width:max-content;padding:8px 15px;border-radius:12px;box-shadow:0 3px 14px #46311019;z-index:8}
+ #stage #layers #inner{white-space:nowrap} #stage.solo #soloNote{pointer-events:none} #stage #walk button{touch-action:none}
+ @media(max-width:490px){#stage.solo #soloNote{max-width:calc(100% - 79px);left:10px;transform:none;white-space:normal;text-align:left;line-height:1.4}#stage #badge{max-width:calc(100% - 56px)}}
+ </style><link rel="preload" as="script" href="v2/tour.js?v=5"><style id="tour-short-landscape">
+@media (min-width:480px) and (max-height:389px) and (orientation:landscape){
+ #stage.eye #layers{left:234px;bottom:9px}
+ #stage #look{top:65px;white-space:nowrap;overflow-x:auto}
+ #stage #mobilePic:not([hidden])~#look{left:103px;max-width:calc(100% - 226px)}
+ #stage:not(.eye) #lightbar{bottom:8px;left:auto;right:58px}
+}
+@media (min-width:480px) and (max-width:620px) and (max-height:389px) and (orientation:landscape){
+ #stage:not(.eye) #layers button,#stage:not(.eye) #lightbar button{padding-inline:2px}
+}
+</style>
+</head>
+
+<body><div id="boot"><section><img alt="餐厅与岛台渲染示意" src="v2/01.jpg?v=4" fetchpriority="high"><div class="row"><b>夕照入室</b><span id="loadingText" role="status">正在载入漫游…</span></div><progress id="loadBar" max="100" value="0"></progress><p id="loadingTip">点柜门开关，点抽屉拉出或推回。双指可缩放俯视图。</p><div id="retryRow" hidden><button onclick="location.reload()">重新加载</button><a href="v2/13.jpg?v=4">查看岛台渲染图</a></div></section></div>
+<header><div id="brand"><svg viewBox="0 0 48 48" fill="none" stroke="#214f41" stroke-width="1.8"><path d="M3 14 24 3l21 11v21L24 46 3 35zm0 0 21 11 21-11M24 25v21M13 40V19L34 8M13 9l21 11v20"/></svg><div><h1>夕照入室</h1><small>VOL. 05 &nbsp; · &nbsp; INTERIOR</small></div></div>
+<nav id="modes"><button>斜俯视</button><button>正俯视</button><button>室内漫游</button><button id="cabMode">单柜</button></nav><div id="tools"><div id="lightMenu"><select id="lampChoice" aria-label="灯具近看"><option value="">看灯具</option></select></div><button id="help">模型说明</button></div></header>
+<main><section id="stage"><canvas id="gl"></canvas><div id="labels"></div>
+<div id="badge"><b id="where"></b><div id="hint"></div></div><div id="compass">N<svg width="25" height="38" viewBox="0 0 25 38"><path fill="#254e40" d="M12.5 0 23 35 12.5 28 2 35Z"/><path fill="#a69a80" d="M12.5 0V28L23 35Z"/></svg></div>
+<div class="float" id="soloBar" hidden><select id="cabChoice" aria-label="按图号选择柜体"></select><button id="toRoom">回到房间</button></div><div class="float" id="soloNote" hidden></div><div class="float" id="deskTip" hidden></div>
+<div class="float" id="layers"><button id="inner">开柜门</button><button id="soloView" hidden>正面</button><button id="furn">家具示意</button><button id="walls">完整墙体</button><button id="marks">空间标注</button></div>
+<div class="float" id="zoom"><button id="plus" aria-label="放大">＋</button><button id="minus" aria-label="缩小">−</button><button id="reset">复位</button></div>
+<button id="mobilePic" class="float">岛台预留位 ↗</button>
+<div class="float" id="look" hidden><button>东南</button><button>正南</button><button>西南</button></div><button id="laundry" class="float" hidden>看洗烘机</button><div id="shots" class="float" hidden></div><div id="lightbar" class="float"><button id="natural">柔光</button><button id="golden">16:33</button><button id="later">16:38</button><button id="compareSun">看次卧光斑 ↗</button></div>
+<div class="float" id="office" hidden><button id="front">吊柜</button><button id="back">衣柜</button><select aria-label="电竞桌试摆" id="desks"><option value="0">现状 · 无桌</option><option value="1">自购 · 单桌</option><option value="2">自购 · 双桌</option></select></div><button id="seat" class="float" hidden>沙发视角</button><div class="float" id="walk" hidden><button data-k="w">↑</button><button data-k="a">←</button><button data-k="s">↓</button><button data-k="d">→</button></div>
+<div id="fallback" hidden>此浏览器无法显示 3D。请打开系统浏览器，或直接查看渲染图。<button class="showRenders">看渲染图</button></div></section>
+<aside><section><div id="navTitle" class="row"><h2>空间导航</h2><small>12 SPACES</small></div><div id="roomList"></div><button id="renderMobile" class="showRenders" aria-haspopup="dialog" aria-controls="renderGallery" type="button">渲染图</button></section>
+<section id="info"><div class="row"><h2 id="title"></h2><span id="sub"></span></div><p id="desc"></p></section>
+<section id="photoBox"><button id="photo" class="showRenders"><img id="thumb" alt="房间渲染示意"><span class="row"><em id="photoLabel">渲染示意</em> <b>放大 ↗</b></span></button></section>
+<div id="note">Blender + Three.js · 非竣工实测<br>点柜门开关，点抽面拉出或推回。点「单柜」可旋转查看。按图建模，定位、五金及色泽近似。<br><button class="showRenders" aria-haspopup="dialog" aria-controls="renderGallery" type="button">看渲染图</button></div></aside></main>
+
+<dialog id="renderGallery" aria-labelledby="renderHeading" aria-describedby="renderNotice">
+ <div class="rg-head">
+  <div><small>BLENDER CYCLES</small><h2 id="renderHeading">渲染示意 · 非实拍</h2></div>
+  <select id="renderView" aria-label="选择房间或机位"></select>
+  <button type="button" id="renderClose" aria-label="关闭渲染图" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M5 19L19 5"/></svg></button>
+ </div>
+ <figure id="renderFrame" title="点图放大或还原，左右滑动翻页"><img id="renderPicture" alt="" draggable="false"></figure>
+ <div class="rg-foot">
+  <div class="rg-info" id="renderNotice"><span>固定机位渲染</span> <span>不随漫游灯光变化</span></div>
+  <div class="rg-pager">
+   <button type="button" id="renderPrev" aria-label="上一张渲染图"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5L7.5 12L14.5 19"/></svg></button>
+   <output id="renderCount" aria-live="polite"></output>
+   <button type="button" id="renderNext" aria-label="下一张渲染图"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5L16.5 12L9.5 19"/></svg></button>
+  </div>
+ </div>
+</dialog>
+<dialog id="modal"><div class="row"><h2 id="modalTitle"></h2><button id="close" aria-label="关闭">×</button></div><section id="about"><p><b>Blender + Three.js</b>　柜板、雕花和材质在 Blender 中处理。用「灯光」切换日夜和分组照明，实际亮度、光色及回路以现场为准。</p><p><b>柜体与灯具版</b>　<button class="showRenders" aria-haspopup="dialog" aria-controls="renderGallery" type="button">看渲染图</button></p>
+<p>「单柜」可选图号、拖动旋转、滚轮缩放。点门板或拉手单独开关，点抽面拉出或推回。室内和单柜都可使用，拖动只转动视角。内抽需先打开前面的两扇门。转角门若相互阻挡，请先关闭相邻门扇。岛台上抽为避让水槽缩短了演示行程。固定饰板和电器不联动。</p><p><b>柜门开合</b>　方向参考门板图的开向线。衣帽间局部门扇及冰箱柜左上柜按把手与转角估计，厨房其余柜门按模型推定。开启角度、铰链轴位和抽屉行程均为演示值，未复尺。衣帽间窗边转角部分抽面受限，厨房转角收口固定，冰箱柜左下门可在单柜中查看。模型呈现主要隔板、挂衣杆和抽盒，省略部分五金和加工孔。上封、墙边和台面以现有空间拟合。标注按毫米解读，颜色与反光按照片近似，均未现场复尺。</p>
+<p>5、6 号对应电竞房，7、8 号暂按阳台西、东端，9 号衣柜的独立饰板位置与 10 号圆弧柜转角待核。12 号按现场照片定位到洗烘区转角。13、14 号的部分门板与 17、18 号按材质和宽度推配。15 号按业主确认放在厨房靠餐厅的冰箱位。主立面 1915 mm，图面总跨度含拆开的衬板。880 mm 宽的上柜下沿高 1940 mm，套入两侧和顶部 20 mm 板后推算开口为 840 × 1920 mm。冰箱暂按宽 810、高 1875 mm 试放，型号、散热缝和开门余量待核。左下柜零件位置、其余厨房柜体和洗烘设备为示意。图纸无法确认版次是否为安装终稿。</p>
+<p><b>实装灯具</b>　页顶「看灯具」可进房间近看。拖动转向，移动恢复常规视野。10 款灯按商品标注和实拍重建，款式已由业主确认。主卧北墙为 76 cm 四头黄铜灯，西墙一对贝壳壁灯。主卧、客厅和衣帽间的主灯分别为 56 cm 贝壳灯、80 cm 尖珠水晶灯、55 cm 五头铁艺灯。餐厅从北到南为渔网小号、绿萝、皇冠，过道与主卧入口各有一盏壁灯。吊线按照片估长，餐厅灯底暂取约 1.67 m。灯光、表面反射、晶坠及贝片数量是视觉近似，未经照度测量。</p>
+<p><b>电竞房预留桌位</b>　默认保留空墙和柜体。可选择试摆一张或两张自购桌，每张暂按 120 × 70 cm。墙垛净距约 242 cm 为模型推算，双桌余量很小。购买前需量桌高处净宽、柜底灯、插座和对面柜门开启后的余量。</p><p>平面及柜体依照设计图重建，墙厚、收口、材质和灯光效果均有近似处理。岛台为洗碗机预留的宽度约 600 mm，设计柜深 560 mm，实际净空与管线位置有待复尺。</p>
+<p><b>傍晚光影</b>　日照面板同时保留两档傍晚参考时刻。「看次卧光斑」会暂时隐藏活动家具。窗外的天空、山林和傍晚色彩均为虚构，用来示意光线变化。</p>
+
+<p>默认剖切高度 1.08 m。打开「完整墙体」可看到吊柜、墙饰和灯具。站立视点高约 1.55 m，沙发视点高约 1.14 m，净高暂取 2.70 m。室内门以敞开的门洞表示，窗框、灯位、收口和材质做了简化。洗衣区依业主指认位置布置，洗衣机在下、烘干机在上。电器外壳和留缝仅供示意。</p>
+<p><b>日期与日照</b>　点「日照」选择北京时间，拖动时间条或播放。切到正俯视，可同时看各房间地面。即使剖开屋顶，顶板和上段墙体也会参与投影。点「柔光」返回普通漫游。</p><p>楼面暂按室外地坪以上 12 米，南窗暂定朝正南。可调整标高和朝向，对照启闭周边遮挡的差异。窗外状态取窗中距地板 1.55 米处，室内还受墙垛、窗框、家具等影响。线上采用粗略太阳轨迹和匿名遮挡轮廓。未计算天气、树木及未核实的挑檐，不作采光达标或照度测量依据。</p><p>「家具示意」控制活动家具、电器和绿植。漫游和渲染图用于查看布局和动线，不能作为施工、下单或实际采光依据。</p>
+<p>点空间名称定位，选择「室内漫游」后可拖动转头，用屏幕方向键或 WASD 移动。斜俯视可拖动旋转，正俯视可平移，双指可缩放。点「岛台预留位」可直接查看水槽左侧的预留空位。</p></section>
+</dialog>
+<script src="v2/three.js" defer></script>
+<script>
+(()=>{
+ const el=id=>document.getElementById(id),note=el('loadingText'),bar=el('loadBar')
+ const error=()=>{note.textContent='载入未完成';el('loadingTip').textContent='请在 Safari 或 Chrome 中重新打开，或先看岛台渲染图。';el('retryRow').hidden=false;bar.hidden=true}
+ window.finishTour=()=>{requestAnimationFrame(()=>requestAnimationFrame(()=>{el('boot').hidden=true}));window.removeEventListener('error',error)}
+ window.addEventListener('error',error)
+ const download=fetch('v2/model.bin?v=4').then(async r=>{
+  if(!r.ok)throw Error('模型加载失败')
+  if(!r.body?.getReader)return new Uint8Array(await r.arrayBuffer())
+  const reader=r.body.getReader(),buf=new Uint8Array(5218519);let n=0
+  while(true){const {value,done}=await reader.read();if(done)break;buf.set(value,n);n+=value.length;bar.value=Math.round(n/buf.length*100);note.textContent='载入模型 '+bar.value+'%'}
+  if(n!==buf.length)throw Error('模型载入不完整')
+  return buf
+ })
+ Promise.all([download,new Promise(resolve=>document.addEventListener('DOMContentLoaded',resolve,{once:true}))]).then(([b])=>{
+  if(!window.THREE)throw Error('3D 模块加载失败')
+  window.tourPacked=b;note.textContent='正在布置房间…';bar.value=100
+  const script=document.createElement('script');script.src='v2/tour.js?v=5';script.onerror=error;document.body.appendChild(script)
+ }).catch(error)
+})()
+</script></body></html>
